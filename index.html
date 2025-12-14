@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CP Geometry Points</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        input, textarea { width: 300px; margin: 10px; padding: 5px; }
+        button { padding: 5px 15px; margin: 10px; }
+        #pointsDisplay { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>CP Geometry Points Parser</h1>
+    
+    <p>Enter coordinates (space-separated, like x1 y1 x2 y2 ...):</p>
+    <textarea id="coordsInput" rows="2" placeholder="1 2 2 3 -1 100"></textarea><br>
+    <button onclick="parsePoints()">Parse Points</button>
+    
+    <div id="pointsDisplay">
+        <h3>Points:</h3>
+        <ul id="pointList"></ul>
+    </div>
+
+    <script>
+        function parsePoints() {
+            const input = document.getElementById('coordsInput').value.trim();
+            const arr = input.split(/\s+/).map(Number);
+            const pointList = document.getElementById('pointList');
+            pointList.innerHTML = '';
+
+            if (arr.length % 2 !== 0) {
+                alert("Please enter pairs of coordinates!");
+                return;
+            }
+
+            for (let i = 0; i < arr.length; i += 2) {
+                const x = arr[i];
+                const y = arr[i+1];
+                const li = document.createElement('li');
+                li.textContent = `(${x}, ${y})`;
+                pointList.appendChild(li);
+            }
+        }
+    </script>
+</body>
+</html>
